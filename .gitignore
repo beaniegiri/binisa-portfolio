@@ -1,0 +1,16 @@
+# Local database & secrets — never commit these!
+data/
+*.db
+*.db-shm
+*.db-wal
+.secret_key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# macOS
+.DS_Store

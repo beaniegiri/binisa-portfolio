@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Binisa Giri Portfolio</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">BG</span>
+        <span>Portfolio Admin</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="nav-admin-link">← View Live Site</a>
+        <button id="logout-btn" class="btn btn-secondary btn-sm" type="button" style="display: none;">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login Gate -->
+    <section id="login-section" class="admin-login-wrap">
+      <form id="login-form" class="login-card">
+        <div class="section-eyebrow">Protected CMS</div>
+        <h1 style="margin: 0 0 6px; font-size: 1.6rem;">Sign in to Admin</h1>
+        <p style="margin: 0 0 22px; color: var(--text-secondary); font-size: 0.9rem;">
+          Manage portfolio projects, review contact inbox messages, and edit your profile directly in SQLite.
+        </p>
+
+        <div class="form-field" style="margin-bottom: 14px;">
+          <label for="login-user">Username</label>
+          <input id="login-user" type="text" autocomplete="username" value="binisa" required />
+        </div>
+        <div class="form-field" style="margin-bottom: 18px;">
+          <label for="login-pass">Password</label>
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Enter admin password" required />
+        </div>
+
+        <button class="btn btn-primary" type="submit" style="width: 100%;">Sign In</button>
+        <div id="login-error" class="form-alert" style="margin-top: 12px;"></div>
+
+        <div class="login-hint">
+          Local demo credentials:<br />
+          username: <strong>binisa</strong> &nbsp;|&nbsp; password: <strong>portfolio2026</strong><br />
+          Override anytime via <code>ADMIN_PASSWORD</code> env var.
+        </div>
+      </form>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="dashboard-section" class="admin-shell" style="display: none;">
+      <div class="container">
+        <div class="admin-header">
+          <div>
+            <div class="section-eyebrow">Full-Stack Backend · SQLite</div>
+            <h1 style="margin: 0; font-size: 1.9rem; letter-spacing: -0.03em;">Welcome back, <span id="admin-user-label">binisa</span></h1>
+          </div>
+          <button id="new-project-btn" class="btn btn-primary btn-sm" type="button">+ New Project</button>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button class="pill-btn active" type="button" data-tab="overview">Overview</button>
+          <button class="pill-btn" type="button" data-tab="projects">Projects</button>
+          <button class="pill-btn" type="button" data-tab="inbox">Inbox <span id="unread-badge"></span></button>
+          <button class="pill-btn" type="button" data-tab="profile">Profile</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div class="tab-panel active" id="tab-overview">
+          <div class="kpi-grid">
+            <div class="stat-card">
+              <div class="stat-kicker">Total Projects</div>
+              <div class="stat-value accent" id="kpi-projects">0</div>
+              <div class="stat-note"><span id="kpi-featured">0</span> featured</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-kicker">Unread Messages</div>
+              <div class="stat-value indigo" id="kpi-unread">0</div>
+              <div class="stat-note"><span id="kpi-messages">0</span> total in inbox</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-kicker">Page Views</div>
+              <div class="stat-value" id="kpi-views">0</div>
+              <div class="stat-note">Tracked via POST /api/views</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-kicker">Publications</div>
+              <div class="stat-value" id="kpi-pubs">0</div>
+              <div class="stat-note">Research papers &amp; studies</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin: 0 0 14px; font-size: 1.05rem;">Recent Contact Inquiries</h2>
+            <div id="recent-messages-list"></div>
+          </div>
+        </div>
+
+        <!-- Projects Tab -->
+        <div class="tab-panel" id="tab-projects">
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Category</th>
+                  <th>Impact</th>
+                  <th>Featured</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projects-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Inbox Tab -->
+        <div class="tab-panel" id="tab-inbox">
+          <div class="pill-group" id="inbox-filter-buttons" style="margin-bottom: 18px;">
+            <button class="pill-btn active" type="button" data-status="all">All</button>
+            <button class="pill-btn" type="button" data-status="unread">Unread</button>
+            <button class="pill-btn" type="button" data-status="read">Read</button>
+            <button class="pill-btn" type="button" data-status="archived">Archived</button>
+          </div>
+          <div id="inbox-list"></div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div class="tab-panel" id="tab-profile">
+          <form id="profile-form" class="card">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="p-name">Full Name</label>
+                <input id="p-name" type="text" required />
+              </div>
+              <div class="form-field">
+                <label for="p-location">Location</label>
+                <input id="p-location" type="text" />
+              </div>
+              <div class="form-field full">
+                <label for="p-headline">Headline</label>
+                <input id="p-headline" type="text" required />
+              </div>
+              <div class="form-field full">
+                <label for="p-availability">Availability Badge</label>
+                <input id="p-availability" type="text" />
+              </div>
+              <div class="form-field full">
+                <label for="p-tagline">Hero Tagline</label>
+                <textarea id="p-tagline" style="min-height: 76px;" required></textarea>
+              </div>
+              <div class="form-field full">
+                <label for="p-bio">About Bio</label>
+                <textarea id="p-bio" style="min-height: 130px;" required></textarea>
+              </div>
+              <div class="form-field">
+                <label for="p-email">Email</label>
+                <input id="p-email" type="email" />
+              </div>
+              <div class="form-field">
+                <label for="p-github">GitHub URL</label>
+                <input id="p-github" type="url" />
+              </div>
+              <div class="form-field full">
+                <label for="p-linkedin">LinkedIn URL</label>
+                <input id="p-linkedin" type="url" />
+              </div>
+            </div>
+            <div style="margin-top: 18px;">
+              <button class="btn btn-primary" type="submit">Save Profile Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Create / Edit Project Modal -->
+  <div class="modal-backdrop" id="project-editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <form class="modal-panel" id="project-editor-form">
+      <div class="modal-header">
+        <h2 id="editor-title" style="margin: 0; font-size: 1.35rem;">New Project</h2>
+        <button id="editor-close" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <input id="ep-id" type="hidden" />
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="ep-title">Title</label>
+          <input id="ep-title" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="ep-category">Category</label>
+          <select id="ep-category">
+            <option value="mlops">MLOps &amp; Cloud</option>
+            <option value="ml-research">ML &amp; AI Safety</option>
+            <option value="software">Software Eng.</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="ep-subtitle">Subtitle</label>
+          <input id="ep-subtitle" type="text" />
+        </div>
+        <div class="form-field full">
+          <label for="ep-summary">Summary</label>
+          <textarea id="ep-summary" style="min-height: 90px;" required></textarea>
+        </div>
+        <div class="form-field full">
+          <label for="ep-highlights">Highlights (one bullet per line)</label>
+          <textarea id="ep-highlights" style="min-height: 110px;"></textarea>
+        </div>
+        <div class="form-field full">
+          <label for="ep-tech">Tech Stack (comma-separated)</label>
+          <input id="ep-tech" type="text" placeholder="Python, FastAPI, Docker, AWS" />
+        </div>
+        <div class="form-field">
+          <label for="ep-impact">Impact Metric</label>
+          <input id="ep-impact" type="text" placeholder="e.g. -84% image size" />
+        </div>
+        <div class="form-field">
+          <label for="ep-award">Award / Tag Badge</label>
+          <input id="ep-award" type="text" placeholder="e.g. 1st Place · 2026" />
+        </div>
+        <div class="form-field">
+          <label for="ep-repo">GitHub Repo URL</label>
+          <input id="ep-repo" type="url" placeholder="https://github.com/..." />
+        </div>
+        <div class="form-field">
+          <label for="ep-demo">Live Demo URL</label>
+          <input id="ep-demo" type="url" placeholder="https://..." />
+        </div>
+        <div class="form-field">
+          <label for="ep-order">Sort Order</label>
+          <input id="ep-order" type="number" min="0" max="999" value="10" />
+        </div>
+        <div class="form-field" style="justify-content: center;">
+          <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input id="ep-featured" type="checkbox" style="width: auto;" />
+            Featured project
+          </label>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+        <button id="editor-cancel" class="btn btn-secondary btn-sm" type="button">Cancel</button>
+        <button class="btn btn-primary btn-sm" type="submit">Save Project</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/admin.js" defer></script>
+</body>
+</html>

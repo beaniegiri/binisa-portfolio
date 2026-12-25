@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Binisa Giri — MLOps, Machine Learning &amp; Software Engineering</title>
+  <meta
+    name="description"
+    content="Portfolio of Binisa Giri — Computer Science student at Morgan State University, Medtronic MLOps Engineering Intern, and CEAMLS AI Safety Researcher."
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23161d2b'/%3E%3Ctext x='50%25' y='56%25' font-family='Georgia,serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EBG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Binisa Giri home">
+        <span class="brand-mark" id="nav-initials">BG</span>
+        <span id="nav-name">Binisa Giri</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#lab">Visualizations</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#academics">Coursework</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="/admin" class="nav-admin-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Admin
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero with interactive neural/cluster canvas + live running MLOps console -->
+    <section class="hero">
+      <canvas id="neural-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-identity">
+              <div class="avatar-frame" title="Drop static/photo.jpg to display your portrait">
+                <img id="hero-avatar" class="avatar-img" alt="Portrait of Binisa Giri" />
+                <span id="hero-avatar-fallback" class="avatar-fallback">BG</span>
+              </div>
+              <div class="status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span id="hero-availability">Open to 2027 New Grad &amp; Internship Roles</span>
+                <span>·</span>
+                <span id="hero-location">Baltimore, MD</span>
+              </div>
+            </div>
+
+            <h1 class="hero-title" id="hero-name">Binisa Giri</h1>
+            <p class="hero-subtitle" id="hero-headline">MLOps, Machine Learning &amp; Software Engineering</p>
+            <p class="hero-tagline" id="hero-tagline">
+              Building production ML infrastructure, equitable AI evaluation pipelines, and reliable full-stack systems.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#lab" class="btn btn-primary">Explore Interactive Lab</a>
+              <a href="#projects" class="btn btn-secondary">View Projects</a>
+            </div>
+
+            <div class="hero-socials">
+              <a id="social-email" href="mailto:binisagiri0@gmail.com">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-10 6L2 7"></path>
+                </svg>
+                binisagiri0@gmail.com
+              </a>
+              <a id="social-github" href="https://github.com/beaniegiri" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                github.com/beaniegiri
+              </a>
+              <a id="social-linkedin" href="https://www.linkedin.com/in/binisagiri" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <aside class="console-card" aria-label="Interactive ML engineering pipeline preview">
+            <div class="console-header">
+              <div class="console-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="console-tabs" role="tablist" aria-label="Pipeline simulation tabs">
+                <button class="console-tab active" type="button" data-ctab="deploy" role="tab" aria-selected="true">deploy.sh</button>
+                <button class="console-tab" type="button" data-ctab="cluster" role="tab" aria-selected="false">ray-cluster</button>
+                <button class="console-tab" type="button" data-ctab="eval" role="tab" aria-selected="false">eval.json</button>
+              </div>
+            </div>
+
+            <div class="console-body">
+              <div class="console-panel active" id="cpanel-deploy">
+                <div class="log-line" data-step="0"><span class="log-prompt">$</span><span>docker build -t cardiac-infer:custom .</span></div>
+                <div class="log-line" data-step="1"><span class="log-muted">→</span><span>Trimming layers: 6.43 GB → <strong style="color:#4ade80;">1.04 GB</strong> (-84%)</span></div>
+                <div class="log-line" data-step="2"><span class="log-muted">→</span><span>GitHub Actions smoke tests</span><span class="log-ok">✓ PASS</span></div>
+                <div class="log-line" data-step="3"><span class="log-muted">→</span><span>Promote ECR (us-east-1, eu-west-1)</span><span class="log-ok">✓ 20% faster</span></div>
+                <div class="log-line" data-step="4"><span class="log-muted">→</span><span>Trace CorrelationId → CloudWatch / ELK</span><span class="log-ok">✓ 200 OK</span></div>
+
+                <div class="console-progress">
+                  <div class="console-progress-label">
+                    <span>Container footprint vs baseline</span>
+                    <span id="console-size-label">6.43 GB → 1.04 GB</span>
+                  </div>
+                  <div class="console-progress-track">
+                    <div class="console-progress-fill" id="console-progress-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="console-panel" id="cpanel-cluster">
+                <div class="node-grid">
+                  <div class="node-row">
+                    <div>
+                      <div class="node-name"><span class="node-led"></span>ray-worker-01</div>
+                      <div class="node-meta">OpenShift · Kueue admitted</div>
+                    </div>
+                    <span class="log-ok">READY</span>
+                  </div>
+                  <div class="node-row">
+                    <div>
+                      <div class="node-name"><span class="node-led"></span>ray-worker-02</div>
+                      <div class="node-meta">GPU quota policy enforced</div>
+                    </div>
+                    <span class="log-ok">READY</span>
+                  </div>
+                  <div class="node-row">
+                    <div>
+                      <div class="node-name"><span class="node-led"></span>ray-worker-03</div>
+                      <div class="node-meta">S3 object store &amp; Postgres verified</div>
+                    </div>
+                    <span class="log-ok">READY</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="console-panel" id="cpanel-eval">
+                <div style="color:#8294b0; margin-bottom:10px;"># CyberShield · 27,494 records / 1,395 threads</div>
+                <div class="log-line visible"><span class="log-ok">embedding_mlp</span><span style="margin-left:auto;">macro-F1: <strong>0.455</strong></span></div>
+                <div class="log-line visible"><span class="log-prompt">roberta_base</span><span style="margin-left:auto;">macro-F1: 0.446</span></div>
+                <div class="log-line visible"><span class="log-muted">graphsage_v1</span><span style="margin-left:auto;">macro-F1: 0.431</span></div>
+                <div style="border-top:1px solid #243249; margin:12px 0; padding-top:10px; color:#8294b0;"># KNN · 6,942 val split · k = 23</div>
+                <div class="log-line visible"><span class="log-ok">uni + bigrams</span><span style="margin-left:auto;">acc: <strong>79.27%</strong></span></div>
+              </div>
+            </div>
+
+            <div class="console-footer">
+              <span>Pipeline preview · Medtronic &amp; CEAMLS</span>
+              <button class="replay-btn" id="replay-console" type="button">↻ Replay</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="kpi-strip" aria-label="Career highlights">
+          <div class="stat-card">
+            <div class="stat-kicker">Medtronic MLOps</div>
+            <div class="stat-value accent">−84%</div>
+            <div class="stat-note">Container size · −20% deploy time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-kicker">Morgan State GPA</div>
+            <div class="stat-value" id="stat-gpa">3.915</div>
+            <div class="stat-note">Out of 4.0 · 3× Dean's List</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-kicker">Bias Bounty 2026</div>
+            <div class="stat-value teal">1st Place</div>
+            <div class="stat-note">Accessibility Challenge 4</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-kicker">CyberShield Grant</div>
+            <div class="stat-value" id="stat-projects">8</div>
+            <div class="stat-note">Projects · $1,500 awarded</div>
+          </div>
+        </div>
+
+        <div class="lens-bar">
+          <div class="lens-label">Filter portfolio by role focus:</div>
+          <div class="pill-group" id="lens-buttons" role="tablist" aria-label="Role focus lens">
+            <button class="pill-btn active" type="button" data-lens="all" role="tab" aria-selected="true">All Work</button>
+            <button class="pill-btn" type="button" data-lens="mlops" role="tab" aria-selected="false">MLOps &amp; Cloud</button>
+            <button class="pill-btn" type="button" data-lens="ml-research" role="tab" aria-selected="false">ML &amp; AI Safety</button>
+            <button class="pill-btn" type="button" data-lens="software" role="tab" aria-selected="false">Software Eng.</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Data Lab / Visualizations -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Interactive visualizations</div>
+            <h2 class="section-title">A closer look at the systems I work on</h2>
+            <p class="section-desc">
+              Live canvas demos inspired by my Medtronic cardiac inference models, CyberShield thread graph analysis, and measured benchmarks.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <!-- 1. Animated Cardiac ECG Signal Monitor -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">Cardiac Telemetry Wave</h3>
+                <p class="viz-sub">Illustrative rhythm signals for AT, AF &amp; Asystole serving</p>
+              </div>
+              <div class="pill-group" id="ecg-modes" role="tablist" aria-label="ECG rhythm selector">
+                <button class="pill-btn active" type="button" data-ecg="normal">Normal</button>
+                <button class="pill-btn" type="button" data-ecg="af">AF</button>
+                <button class="pill-btn" type="button" data-ecg="at">AT</button>
+                <button class="pill-btn" type="button" data-ecg="asystole">Pause</button>
+              </div>
+            </div>
+            <div class="viz-canvas-wrap ecg-dark">
+              <canvas id="ecg-canvas" aria-label="Animated illustrative ECG waveform"></canvas>
+            </div>
+            <div class="viz-foot">
+              <span>Illustrative signal (no real patient data)</span>
+              <span class="viz-readout" id="ecg-readout">72 bpm · Sinus rhythm · 1.04 GB container</span>
+            </div>
+          </div>
+
+          <!-- 2. Interactive CyberShield Thread Graph -->
+          <div class="viz-card">
+            <div class="viz-head">
+              <div>
+                <h3 class="viz-title">Thread Interaction Graph</h3>
+                <p class="viz-sub">Click or hover nodes — inspired by CyberShield (1,395 threads)</p>
+              </div>
+              <div class="pill-group" id="graph-modes" role="tablist" aria-label="Graph filter">
+                <button class="pill-btn active" type="button" data-gmode="all">All</button>
+                <button class="pill-btn" type="button" data-gmode="flagged">Flagged</button>
+              </div>
+            </div>
+            <div class="viz-canvas-wrap">
+              <canvas id="thread-graph-canvas" aria-label="Interactive thread interaction network graph"></canvas>
+            </div>
+            <div class="viz-foot">
+              <span class="viz-legend">
+                <span><span class="legend-dot" style="background:#2748d8;"></span>Author</span>
+                <span><span class="legend-dot" style="background:#0f766e;"></span>Neutral reply</span>
+                <span><span class="legend-dot" style="background:#c2410c;"></span>Flagged context</span>
+              </span>
+              <span class="viz-readout" id="graph-readout">Click any node to inspect</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Interactive Benchmark & Coursework Explorer -->
+        <div class="viz-card-wide">
+          <div class="viz-head">
+            <div>
+              <h3 class="viz-title" id="chart-title">CyberShield Abuse Detection — Macro-F1</h3>
+              <p class="viz-sub" id="chart-sub">27,494 audited records across 1,395 conversation threads</p>
+            </div>
+            <div class="pill-group" id="chart-tabs" role="tablist" aria-label="Visualization selector">
+              <button class="pill-btn active" type="button" data-chart="cybershield">CyberShield F1</button>
+              <button class="pill-btn" type="button" data-chart="docker">Docker Optimization</button>
+              <button class="pill-btn" type="button" data-chart="knn">KNN Accuracy</button>
+              <button class="pill-btn" type="button" data-chart="coursework">CS Coursework Mix</button>
+            </div>
+          </div>
+          <div class="bar-chart-svg" id="interactive-bar-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Technical Skills -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">About</div>
+            <h2 class="section-title">Bridging research, infrastructure, and shipped software</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <p class="about-bio" id="about-bio"></p>
+            <div class="edu-mini">
+              <div class="edu-mini-title" id="about-university">Morgan State University</div>
+              <div class="edu-mini-meta" id="about-degree">B.S. in Computer Science · Expected December 2027</div>
+              <div class="edu-mini-meta" id="about-gpa-line">GPA 3.915 / 4.0 · 83 credits earned · Dean's List (Fall 2024, Fall 2025, Spring 2026)</div>
+            </div>
+          </div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Experience</div>
+            <h2 class="section-title">Where I've built and researched</h2>
+            <p class="section-desc">
+              Production MLOps engineering in regulated medical tech alongside distributed ML and AI safety research.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Projects</div>
+            <h2 class="section-title">Selected work and measured outcomes</h2>
+            <p class="section-desc">
+              Select any card to read its full breakdown. Projects are stored in SQLite and editable in <a href="/admin" style="color: var(--accent); text-decoration: underline;">/admin</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-toolbar">
+          <div class="pill-group" id="project-filter-buttons">
+            <button class="pill-btn active" type="button" data-filter="all">All</button>
+            <button class="pill-btn" type="button" data-filter="mlops">MLOps &amp; Cloud</button>
+            <button class="pill-btn" type="button" data-filter="ml-research">ML &amp; Research</button>
+            <button class="pill-btn" type="button" data-filter="software">Software Eng.</button>
+          </div>
+          <label for="project-search" class="sr-only">Search projects</label>
+          <input
+            id="project-search"
+            class="search-input"
+            type="search"
+            placeholder="Search by title, tech, or topic..."
+          />
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Research & Honors -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Research &amp; recognition</div>
+            <h2 class="section-title">Publications, awards, and certifications</h2>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <h3 style="margin: 0 0 12px; font-size: 0.96rem; color: var(--text-secondary); font-weight: 600;">Research papers</h3>
+            <div class="pub-list" id="publications-list"></div>
+          </div>
+          <div>
+            <h3 style="margin: 0 0 12px; font-size: 0.96rem; color: var(--text-secondary); font-weight: 600;">Awards, grants, and certifications</h3>
+            <div class="honor-list" id="honors-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academics & Coursework -->
+    <section class="section" id="academics">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Academics</div>
+            <h2 class="section-title">Morgan State University coursework</h2>
+            <p class="section-desc">
+              School of Computer, Mathematical &amp; Natural Sciences · 3.915 GPA · 83 credits earned · Dean's List Fall 2024, Fall 2025 &amp; Spring 2026.
+            </p>
+          </div>
+          <div class="pill-group" id="course-tabs">
+            <button class="pill-btn active" type="button" data-status="completed">Completed</button>
+            <button class="pill-btn" type="button" data-status="in_progress">Fall 2026 (In Progress)</button>
+            <button class="pill-btn" type="button" data-status="planned">Spring 2027 (Planned)</button>
+          </div>
+        </div>
+
+        <div class="course-grid" id="courses-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">Contact</div>
+            <h2 class="section-title">Get in touch</h2>
+            <p class="section-desc">
+              Messages are validated by the backend API and saved directly to SQLite so they appear in the <a href="/admin" style="color: var(--accent); text-decoration: underline;">Admin Inbox</a>.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3 style="margin: 0 0 8px; font-weight: 600;">Direct channels</h3>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.92rem;">
+              Always glad to talk about MLOps engineering, AI safety and evaluation research, full-stack projects, or 2027 new-grad roles.
+            </p>
+            <div class="contact-links">
+              <a class="contact-link-item" id="contact-email-card" href="mailto:binisagiri0@gmail.com">
+                <div>
+                  <div class="contact-link-label">Email</div>
+                  <div id="contact-email-text">binisagiri0@gmail.com</div>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="contact-link-item" id="contact-github-card" href="https://github.com/beaniegiri" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="contact-link-label">GitHub</div>
+                  <div>github.com/beaniegiri</div>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="contact-link-item" id="contact-linkedin-card" href="https://www.linkedin.com/in/binisagiri" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <div class="contact-link-label">LinkedIn</div>
+                  <div>Connect on LinkedIn</div>
+                </div>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <div class="contact-link-item">
+                <div>
+                  <div class="contact-link-label">Location</div>
+                  <div id="contact-location-text">Baltimore, MD</div>
+                </div>
+                <span style="color: var(--accent); font-family: var(--font-mono); font-size: 0.76rem;">EST</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="card" id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="c-name">Name</label>
+                <input id="c-name" name="name" type="text" placeholder="Your name" required />
+                <div class="field-error" data-error-for="name"></div>
+              </div>
+              <div class="form-field">
+                <label for="c-email">Email</label>
+                <input id="c-email" name="email" type="email" placeholder="you@company.com" required />
+                <div class="field-error" data-error-for="email"></div>
+              </div>
+              <div class="form-field">
+                <label for="c-type">Inquiry type</label>
+                <select id="c-type" name="inquiry_type">
+                  <option>Recruiting / Role</option>
+                  <option>Research Collaboration</option>
+                  <option>Project Inquiry</option>
+                  <option>Speaking / Event</option>
+                  <option>General Hello</option>
+                </select>
+                <div class="field-error" data-error-for="inquiry_type"></div>
+              </div>
+              <div class="form-field">
+                <label for="c-subject">Subject</label>
+                <input id="c-subject" name="subject" type="text" placeholder="Opportunity or question" required />
+                <div class="field-error" data-error-for="subject"></div>
+              </div>
+              <div class="form-field full">
+                <label for="c-message">Message</label>
+                <textarea id="c-message" name="message" placeholder="Write a short note..." required></textarea>
+                <div class="field-error" data-error-for="message"></div>
+              </div>
+            </div>
+
+            <div style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <button id="contact-submit" type="submit" class="btn btn-primary">Send message</button>
+              <span style="font-size: 0.76rem; color: var(--text-muted); font-family: var(--font-mono);">POST /api/contact → SQLite</span>
+            </div>
+
+            <div id="contact-alert" class="form-alert" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© 2026 <strong style="color: var(--text);">Binisa Giri</strong> · Built with Python REST API, Pydantic &amp; SQLite.</div>
+      <div class="api-status" id="api-status">
+        <span class="api-dot" id="api-dot"></span>
+        <span id="api-status-text">Checking API…</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case-Study Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div id="modal-badges" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;"></div>
+          <h2 id="modal-title" style="margin: 0; font-family: var(--font-serif); font-size: 1.55rem;"></h2>
+          <div id="modal-subtitle" style="color: var(--text-muted); font-size: 0.92rem; margin-top: 4px;"></div>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">×</button>
+      </div>
+      <p id="modal-summary" style="color: var(--text-secondary); margin: 0 0 18px;"></p>
+      <h3 style="margin: 0 0 10px; font-size: 0.85rem; font-weight: 600; color: var(--accent);">Key contributions</h3>
+      <ul id="modal-highlights" class="exp-list" style="margin-bottom: 20px;"></ul>
+      <h3 style="margin: 0 0 10px; font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Tech stack</h3>
+      <div id="modal-tech" class="chip-list" style="margin-bottom: 22px;"></div>
+      <div id="modal-links" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
