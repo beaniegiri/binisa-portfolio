@@ -1,3 +1,6 @@
+# Build output (generated automatically by GitHub Actions)
+dist/
+
 # Local database & secrets — never commit these!
 data/
 *.db

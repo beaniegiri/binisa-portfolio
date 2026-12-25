@@ -7,6 +7,9 @@
     software: "Software Eng.",
   };
 
+  const IS_STATIC = document.querySelector('meta[name="portfolio-mode"]')?.content === "static";
+  const FORMSPREE_URL = document.querySelector('meta[name="formspree-url"]')?.content?.trim() || "";
+
   const state = {
     lens: "all",
     projectFilter: "all",
@@ -14,7 +17,10 @@
     courseTab: "completed",
     courses: [],
     skills: [],
+    experiences: [],
     projects: [],
+    allExperiences: [],
+    allProjects: [],
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -823,18 +829,21 @@
     document.body.style.overflow = "";
   }
 
-  // ---------- API calls ----------
+  // ---------- API calls (with automatic static JSON fallback for GitHub Pages) ----------
   async function loadPortfolio() {
     try {
-      const res = await fetch("/api/portfolio");
+      const endpoint = IS_STATIC ? "./data/portfolio.json" : "/api/portfolio";
+      const res = await fetch(endpoint);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.skills = data.skills || [];
       state.courses = data.courses || [];
+      state.allExperiences = data.experiences || [];
+      state.allProjects = data.projects || [];
       renderProfile(data.profile, data.stats);
       renderSkills(state.skills, state.lens);
-      renderExperiences(data.experiences || []);
-      renderProjects(data.projects || []);
+      renderExperiences(state.allExperiences);
+      renderProjects(state.allProjects);
       renderPublications(data.publications || []);
       renderHonors(data.honors || []);
       renderCourses();
@@ -850,6 +859,21 @@
   }
 
   async function fetchFilteredProjects() {
+    if (IS_STATIC) {
+      const q = state.projectQuery.trim().toLowerCase();
+      const filtered = state.allProjects.filter((p) => {
+        const catOk = state.projectFilter === "all" || p.category === state.projectFilter;
+        const qOk =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          (p.subtitle || "").toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q) ||
+          (p.tech_stack || []).join(" ").toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      renderProjects(filtered);
+      return;
+    }
     const params = new URLSearchParams();
     if (state.projectFilter && state.projectFilter !== "all") {
       params.set("category", state.projectFilter);
@@ -864,6 +888,14 @@
   }
 
   async function fetchFilteredExperience(category) {
+    if (IS_STATIC) {
+      const filtered =
+        category === "all"
+          ? state.allExperiences
+          : state.allExperiences.filter((e) => e.category === category || e.category === "all");
+      renderExperiences(filtered);
+      return;
+    }
     const params = new URLSearchParams({ category });
     const res = await fetch(`/api/experience?${params.toString()}`);
     if (!res.ok) return;
@@ -874,6 +906,11 @@
   function updateApiStatus(stats, online) {
     const dot = $("#api-dot");
     const txt = $("#api-status-text");
+    if (IS_STATIC) {
+      dot.classList.remove("offline");
+      txt.textContent = `Hosted on GitHub Pages · ${stats?.projects ?? state.allProjects.length} projects`;
+      return;
+    }
     if (online && stats) {
       dot.classList.remove("offline");
       txt.textContent = `API Online · SQLite · ${stats.projects} projects · ${stats.page_views} views`;
@@ -884,6 +921,7 @@
   }
 
   async function recordPageView() {
+    if (IS_STATIC) return;
     try {
       const res = await fetch("/api/views", {
         method: "POST",
@@ -930,6 +968,33 @@
       submitBtn.textContent = "Sending…";
 
       try {
+        if (IS_STATIC && FORMSPREE_URL) {
+          const res = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) {
+            alert.className = "form-alert error";
+            alert.textContent = "Could not send message via Formspree. Please email binisagiri0@gmail.com directly.";
+            return;
+          }
+          alert.className = "form-alert success";
+          alert.textContent = "Thanks for reaching out! Your message has been sent.";
+          form.reset();
+          return;
+        }
+        if (IS_STATIC && !FORMSPREE_URL) {
+          const body = encodeURIComponent(
+            `From: ${payload.name} (${payload.email})\nType: ${payload.inquiry_type}\n\n${payload.message}`
+          );
+          const subj = encodeURIComponent(`[Portfolio] ${payload.subject}`);
+          const targetEmail = ($("#contact-email-text")?.textContent || "binisagiri0@gmail.com").trim();
+          window.location.href = `mailto:${targetEmail}?subject=${subj}&body=${body}`;
+          alert.className = "form-alert success";
+          alert.textContent = `Opening your email client to send to ${targetEmail}.`;
+          return;
+        }
         const res = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
