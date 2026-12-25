@@ -537,14 +537,6 @@
           { name: "Deployment Speedup", pct: 80, value: "−20% time", color: "#2748d8" },
         ],
       },
-      knn: {
-        title: "KNN Text Classification Accuracy",
-        sub: "Validation split of 6,942 records (from 49,582 total) at k = 23",
-        rows: [
-          { name: "Unigrams + Bigrams", pct: 79.27, value: "79.27%", color: "#2748d8" },
-          { name: "Unigrams only", pct: 78.87, value: "78.87%", color: "#64748b" },
-        ],
-      },
     };
 
     let cfg = CHARTS[key];
@@ -808,8 +800,9 @@
 
     const links = [];
     if (project.repo_url) {
+      const linkLabel = project.repo_url.includes("cloud.unity.com") ? "View in Unity Cloud ↗" : "View GitHub ↗";
       links.push(
-        `<a class="btn btn-secondary btn-sm" href="${esc(project.repo_url)}" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>`
+        `<a class="btn btn-secondary btn-sm" href="${esc(project.repo_url)}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`
       );
     }
     if (project.demo_url) {
